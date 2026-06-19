@@ -5,8 +5,8 @@ import {
   RowData,
   ColumnInfo,
   CollectionSchema,
-} from "@shared/models/connection.config";
-import { DatabaseService } from "@shared/services/database.service";
+} from "@app/models/connection.config";
+import { DatabaseService } from "@services/database.service";
 import { DataflowLoggerService } from "@shared/services/dataflow-logger.service";
 import { CACHE_CONSTANTS } from "@shared/utils/constants";
 import { evictLRUInPlace } from "@shared/utils/cache.utils";
@@ -227,7 +227,7 @@ export class QueryCacheService {
     }
   }
 
-  async executeRaw(sql: string): Promise<import("@shared/models/connection.config").RawResult> {
+  async executeRaw(sql: string): Promise<import("@app/models/connection.config").RawResult> {
     this.dataflowLogger.logApiCall(this.page, "executeRaw", "execute_raw", { sql });
     const startTime = performance.now();
     try {
