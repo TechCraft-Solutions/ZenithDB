@@ -1,164 +1,129 @@
 use serde::{Deserialize, Serialize};
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
+use serde_json::Value;
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub enum Status {
   Success,
+  Info,
+  Warning,
+  Error,
   Created,
   Updated,
   Deleted,
-  Error,
   ValidationError,
   NotFound,
   Unauthorized,
   Forbidden,
 }
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[serde(default)]
-pub struct Response<T = serde_json::Value> {
+pub struct Response<T = Value> {
   pub status: Status,
   pub message: String,
   pub data: T,
 }
-
 impl<T> Response<T> {
-  pub fn success(data: T) -> Self {
+  pub fn success(message: impl Into<String>, data: T) -> Self {
     Self {
       status: Status::Success,
-      message: String::new(),
+      message: message.into(),
       data,
     }
   }
-
-  pub fn created(data: T) -> Self {
+  pub fn created(message: impl Into<String>, data: T) -> Self {
     Self {
       status: Status::Created,
-      message: "Created successfully".into(),
+      message: message.into(),
       data,
     }
   }
-
-  pub fn updated(data: T) -> Self {
+  pub fn updated(message: impl Into<String>, data: T) -> Self {
     Self {
       status: Status::Updated,
-      message: "Updated successfully".into(),
+      message: message.into(),
       data,
     }
   }
-
-  pub fn deleted(data: T) -> Self {
+  pub fn deleted(message: impl Into<String>, data: T) -> Self {
     Self {
       status: Status::Deleted,
-      message: "Deleted successfully".into(),
+      message: message.into(),
       data,
     }
   }
 }
-
-impl Response<serde_json::Value> {
-  pub fn error(message: impl Into<String>) -> Self {
+impl Response<Value> {
+  pub fn error(status: Status, message: impl Into<String>) -> Self {
     Self {
-      status: Status::Error,
+      status,
       message: message.into(),
-      data: serde_json::Value::Null,
+      data: Value::Null,
     }
   }
-
   pub fn validation_error(message: impl Into<String>) -> Self {
-    Self {
-      status: Status::ValidationError,
-      message: message.into(),
-      data: serde_json::Value::Null,
-    }
+    Self::error(Status::ValidationError, message)
   }
-
   pub fn not_found(entity: &str) -> Self {
-    Self {
-      status: Status::NotFound,
-      message: format!("{} not found", entity),
-      data: serde_json::Value::Null,
-    }
+    Self::error(Status::NotFound, format!("{} not found", entity))
   }
-
   pub fn unauthorized() -> Self {
-    Self {
-      status: Status::Unauthorized,
-      message: "Unauthorized".into(),
-      data: serde_json::Value::Null,
-    }
+    Self::error(Status::Unauthorized, "Unauthorized")
   }
-
   pub fn forbidden() -> Self {
-    Self {
-      status: Status::Forbidden,
-      message: "Forbidden".into(),
-      data: serde_json::Value::Null,
-    }
+    Self::error(Status::Forbidden, "Forbidden")
   }
-
+}
+impl<T: Serialize> Response<T> {
+  pub fn to_json_value(self) -> Value {
+    serde_json::to_value(self).unwrap_or_else(|_| {
+      serde_json::json!({
+          "status": "error",
+          "message": "Serialization failed",
+          "data": null
+      })
+    })
+  }
+}
+impl Default for Status {
+  fn default() -> Self {
+    Status::Success
+  }
+}
+pub type ResponseModel = Response<Value>;
+pub type ResponseStatus = Status;
+impl ResponseModel {
   pub fn success_empty() -> Self {
     Self {
       status: Status::Success,
       message: String::new(),
-      data: serde_json::Value::Null,
+      data: Value::Null,
     }
   }
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-#[serde(rename_all = "camelCase")]
-pub struct ResponseModel {
-  pub status: Status,
-  pub message: String,
-  pub data: serde_json::Value,
-}
-
-impl Default for ResponseModel {
-  fn default() -> Self {
-    Self {
-      status: Status::Success,
-      message: String::new(),
-      data: serde_json::Value::Null,
-    }
-  }
-}
-
-impl ResponseModel {
-  pub fn success<T: Serialize>(data: T) -> Self {
-    Self {
-      status: Status::Success,
-      message: String::new(),
-      data: serde_json::to_value(data).unwrap_or(serde_json::Value::Null),
-    }
-  }
-
   pub fn success_message(message: impl Into<String>) -> Self {
     Self {
       status: Status::Success,
       message: message.into(),
-      data: serde_json::Value::Null,
-    }
-  }
-
-  pub fn error(message: impl Into<String>) -> Self {
-    Self {
-      status: Status::Error,
-      message: message.into(),
-      data: serde_json::Value::Null,
+      data: Value::Null,
     }
   }
 }
-
+impl From<Box<dyn std::error::Error + Send + Sync>> for ResponseModel {
+  fn from(error: Box<dyn std::error::Error + Send + Sync>) -> Self {
+    ResponseModel::error(Status::Error, error.to_string())
+  }
+}
+impl From<serde_json::Error> for ResponseModel {
+  fn from(error: serde_json::Error) -> Self {
+    ResponseModel::error(Status::Error, error.to_string())
+  }
+}
 impl From<String> for ResponseModel {
-  fn from(s: String) -> Self {
-    ResponseModel::error(s)
+  fn from(error: String) -> Self {
+    ResponseModel::error(Status::Error, error)
   }
 }
-
 impl From<&str> for ResponseModel {
-  fn from(s: &str) -> Self {
-    ResponseModel::error(s)
+  fn from(error: &str) -> Self {
+    ResponseModel::error(Status::Error, error)
   }
 }
