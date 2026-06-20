@@ -5,14 +5,11 @@ interface Response<T> {
   data?: T;
   message?: string;
 }
-
 const DEFAULT_TIMEOUT_MS = 30000;
-
 export interface InvokeOptions {
   timeoutMs?: number;
   suppressError?: boolean;
 }
-
 @Injectable({ providedIn: "root" })
 export class TauriApiService {
   async invoke<T>(
@@ -37,13 +34,9 @@ export class TauriApiService {
         throw new Error(response.message || `Operation failed: ${command}`);
       }
     } catch (error: unknown) {
-      if (!options.suppressError) {
-        console.error(`Command "${command}" failed:`, error);
-      }
       throw error;
     }
   }
-
   async invokeRaw<T>(
     command: string,
     args?: Record<string, unknown>,
@@ -61,9 +54,6 @@ export class TauriApiService {
         ),
       ]);
     } catch (error: unknown) {
-      if (!options.suppressError) {
-        console.error(`Command "${command}" failed:`, error);
-      }
       throw error;
     }
   }
