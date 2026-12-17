@@ -1,0 +1,37 @@
+# ZenithDB
+
+One console for every database you own.
+
+Bundle id: `com.tcs.zenithdb` · Platforms: Linux, Windows, macOS
+
+## Features
+
+- Connections to PostgreSQL, SQLite, MySQL, MongoDB and Redis
+- Local JSON database browsing with a folder picker, all through nosql_orm
+- Query workbench with saved queries and query history
+- Explorer, schema, indexes and observability pages
+- Login with role-based access control (RBAC) gates
+- Settings page
+
+## Install
+
+- **KomiStore** - <https://komistore.app/>
+- **GitHub Releases** - download the asset for your platform from this repository's Releases page.
+
+## Build from source
+
+ZenithDB is a Forge thin shell: the crate holds no application logic, it only
+calls `forge::start("com.tcs.zenithdb")`. Building it needs the `forge` and
+`nosql_orm` checkouts beside it (private repositories; CI checks them out with
+the organization's `FORGE_CHECKOUT_TOKEN`).
+
+From the Forge workspace root:
+
+```bash
+cargo run -p zenithdb
+cargo run -p forge-runner -- com.tcs.zenithdb
+```
+
+## License
+
+MIT - see [LICENSE](LICENSE).
