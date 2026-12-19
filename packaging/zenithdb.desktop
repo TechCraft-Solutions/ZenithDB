@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ZenithDB
+Comment=One console for every database you own
+Exec=zenithdb
+Icon=zenithdb
+Terminal=false
+Categories=Development;Utility;

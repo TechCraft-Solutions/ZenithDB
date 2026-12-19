@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="ZenithDB">
+  <title>ZenithDB</title>
+  <rect width="512" height="512" rx="116" fill="#101D2B"/>
+  <g class="mark" transform="translate(64 64) scale(16)">
+    <path d="M5 6.5 v11 a7 3 0 0 0 14 0 v-11 z" fill="#818CF8" fill-opacity="0.3"/>
+    <ellipse cx="12" cy="6.5" rx="7" ry="3" fill="#818CF8"/>
+    <path d="M5 10.5 a7 3 0 0 0 14 0" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+    <path d="M5 14.5 a7 3 0 0 0 14 0" fill="none" stroke="#818CF8" stroke-width="1.8"/>
+  </g>
+</svg>
