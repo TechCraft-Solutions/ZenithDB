@@ -43,7 +43,7 @@ jobs:
       app_slug: zenithdb
       bundle_id: com.tcs.zenithdb
       app_description: One console for every database you own
-      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
+      platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       tag: ${{ inputs.tag || '' }}
     secrets:
