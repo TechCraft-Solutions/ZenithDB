@@ -46,7 +46,6 @@ jobs:
       app_description: One console for every database you own
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
-      organization_forge: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' }}
       forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' || '' }}
       nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' || '' }}
       tag: ${{ inputs.tag || '' }}
