@@ -35,32 +35,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify-client:
-    if: github.repository == 'TechCraft-Solutions/ZenithDB'
-    name: Check public hub permissions
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          repository: rusnakdima/nosql_orm
-          ref: 5c4ec7ae46aadcaf251dd64907a38cf35917b8b8
-          persist-credentials: false
-      - name: Build permission check
-        run: cargo build --features mongo --bin forge-check-client
-      - name: Require scoped read access before embedding the connection
-        env:
-          FORGE_HUB_URI: ${{ secrets.FORGE_PUBLIC_HUB_URI || secrets.FORGE_HUB_URI }}
-          FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
-        run: target/debug/forge-check-client
-
   release:
-    needs: verify-client
     if: github.repository == 'TechCraft-Solutions/ZenithDB'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@ea5addaa4d89abc572cd372dd51f14b5bde918c7
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5561e205a2505fc65cac1fad8e49ac8b2ee8d5ef
     with:
       app_name: ZenithDB
       app_slug: zenithdb
@@ -75,7 +53,7 @@ jobs:
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
       # The shared packager embeds this value. Use a deployment-specific hub account.
-      FORGE_HUB_URI: ${{ secrets.FORGE_PUBLIC_HUB_URI || secrets.FORGE_HUB_URI }}
+      FORGE_PUBLIC_HUB_URI: ${{ secrets.FORGE_PUBLIC_HUB_URI }}
       FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
