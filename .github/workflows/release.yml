@@ -4,11 +4,11 @@ name: Release
 # TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
 # attaches the artifacts to one GitHub Release.
 #
-#   git tag v0.1.0 && git push origin v0.1.0
+#   git tag v0.1.2 && git push techcraft v0.1.2
 #
 # A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
-# The engine commits to build against are pinned in ci/pinned-refs.env; the
-# shared workflow reads that file from this checkout.
+# v0.1.2 uses the tested engine revisions through shared workflow inputs.
+# Other versions retain the defaults in ci/pinned-refs.env.
 #
 # content_mode: hub ships content-free packages: the program pulls its whole
 # tree (and the shared forge catalogue) from the Forge hub at first run, so
@@ -35,9 +35,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-client:
+    if: github.repository == 'TechCraft-Solutions/ZenithDB'
+    name: Check public hub permissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: rusnakdima/nosql_orm
+          ref: de3b9201bd5714b5680899395213d2073f104f66
+          persist-credentials: false
+      - name: Build permission check
+        run: cargo build --features mongo --bin forge-check-client
+      - name: Require scoped read access before embedding the connection
+        env:
+          FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
+          FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
+        run: target/debug/forge-check-client
+
   release:
+    needs: verify-client
+    if: github.repository == 'TechCraft-Solutions/ZenithDB'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@v1.19
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@ea5addaa4d89abc572cd372dd51f14b5bde918c7
     with:
       app_name: ZenithDB
       app_slug: zenithdb
@@ -45,9 +68,13 @@ jobs:
       app_description: One console for every database you own
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
+      organization_forge: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' }}
+      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' || '' }}
+      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' || '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
+      # The shared packager embeds this value. Use a deployment-specific hub account.
       FORGE_HUB_URI: ${{ secrets.FORGE_HUB_URI }}
       FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
