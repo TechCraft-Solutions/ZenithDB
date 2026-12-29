@@ -38,13 +38,13 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/ZenithDB'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5561e205a2505fc65cac1fad8e49ac8b2ee8d5ef
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@b7e0d34fb7a9a0b4887e78ab69086f5fa51e27c2
     with:
       app_name: ZenithDB
       app_slug: zenithdb
       bundle_id: com.tcs.zenithdb
       app_description: One console for every database you own
-      platforms: ${{ inputs.platforms || 'linux,windows,android' }}
+      platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
       content_mode: hub
       forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' || '' }}
       nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' || '' }}
