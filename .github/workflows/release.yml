@@ -7,8 +7,8 @@ name: Release
 #   git tag v0.1.2 && git push techcraft v0.1.2
 #
 # A manual run (workflow_dispatch) rebuilds and republishes an existing tag.
-# v0.1.2 uses the tested engine revisions through shared workflow inputs.
-# Other versions retain the defaults in ci/pinned-refs.env.
+# Preview and new tags use the tested engine pair below. Existing tags
+# retain their workflow overrides or the app defaults in ci/pinned-refs.env.
 #
 # content_mode: hub ships content-free packages: the program pulls its whole
 # tree (and the shared forge catalogue) from the Forge hub at first run, so
@@ -46,8 +46,16 @@ jobs:
       app_description: One console for every database you own
       platforms: ${{ inputs.platforms || 'linux,windows,macos,android' }}
       content_mode: hub
-      forge_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' || '' }}
-      nosql_ref: ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' || '' }}
+      forge_ref: >-
+        ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' ||
+        (inputs.tag || github.ref_name) != 'v0.1.0' &&
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '97e644fab310a8847dafac64c612271a03cd3965' ||
+        '' }}
+      nosql_ref: >-
+        ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
+        (inputs.tag || github.ref_name) != 'v0.1.0' &&
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '666f6d4e228585a80517dfc17b4eff64212e52d7' ||
+        '' }}
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
