@@ -39,7 +39,7 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/ZenithDB'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@1f8466b97fba8f24724f26bdb12688b72d7f6f54
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5d0315eeaf3c8666ffd55033cf624ad239750bc9
     with:
       app_name: ZenithDB
       app_slug: zenithdb
@@ -49,8 +49,9 @@ jobs:
       content_mode: hub
       forge_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' ||
+        (inputs.tag || github.ref_name) == 'v0.1.3' && '4da9b340753a832bb4cd8901d2f8b9314eafcf6f' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && '4da9b340753a832bb4cd8901d2f8b9314eafcf6f' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '1613778f894658b14a0e82181de1904fc18e76a1' ||
         '' }}
       nosql_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
@@ -64,6 +65,7 @@ jobs:
       # The shared packager embeds this value. Use a deployment-specific hub account.
       FORGE_PUBLIC_HUB_URI: ${{ secrets.FORGE_PUBLIC_HUB_URI }}
       FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
+      FORGE_API_URL: ${{ secrets.FORGE_API_URL }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
