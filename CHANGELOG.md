@@ -2,7 +2,14 @@
 
 All notable changes to ZenithDB are documented here.
 
-## [Unreleased]
+## [Unreleased] – 0.1.5 candidate
+
+- Distinguish invalid SQLite statements from lost connections.
+- Select the requested ClickHouse database when opening a server connection.
+- Preserve Explorer results when cancelling a web confirmation and support reopening it.
+- Keep the package preview separate from promotion of the hub content.
+
+## Earlier Forge packaging changes
 
 ### Changed
 - Release builds follow forge-ci v1.10 → v1.16.

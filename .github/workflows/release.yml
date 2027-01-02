@@ -4,7 +4,7 @@ name: Release
 # TechCraft-Solutions/forge-ci: app-release.yml builds every platform and
 # attaches the artifacts to one GitHub Release.
 #
-#   git tag v0.1.3 && git push techcraft v0.1.3
+#   git tag v0.1.5 && git push techcraft v0.1.5
 #
 # A manual run without a tag builds artifacts only.
 # Preview and new tags use the tested engine pair below. Existing tags
@@ -39,7 +39,7 @@ jobs:
   release:
     if: github.repository == 'TechCraft-Solutions/ZenithDB'
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5d0315eeaf3c8666ffd55033cf624ad239750bc9
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@40cf37b492059b38abed8bb3fc19cc6c26893e3c
     with:
       app_name: ZenithDB
       app_slug: zenithdb
@@ -50,13 +50,16 @@ jobs:
       forge_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && '3ae1835fbd6fba1e59f77520794c73a083fdd4d8' ||
         (inputs.tag || github.ref_name) == 'v0.1.3' && '4da9b340753a832bb4cd8901d2f8b9314eafcf6f' ||
+        (inputs.tag || github.ref_name) == 'v0.1.4' && '507665f10f55186b72f9b690655039250f629c2b' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && '507665f10f55186b72f9b690655039250f629c2b' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '795001cdedf939eaa8e774f68cb795c28a9a2c07' ||
         '' }}
       nosql_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
+        (inputs.tag || github.ref_name) == 'v0.1.3' && 'ee17e1e169dbb97fcb0af48d2f06d3370c18b02e' ||
+        (inputs.tag || github.ref_name) == 'v0.1.4' && 'ee17e1e169dbb97fcb0af48d2f06d3370c18b02e' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && 'ee17e1e169dbb97fcb0af48d2f06d3370c18b02e' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && '7135d3061d9b6247b5912e8558f8dbb9ccb908fe' ||
         '' }}
       tag: ${{ inputs.tag || '' }}
       publish: ${{ github.event_name == 'push' || inputs.tag != '' }}

@@ -2,15 +2,15 @@
 
 One console for every database you own.
 
-Bundle id: `com.tcs.zenithdb` · Platforms: Linux, Windows, macOS
+Bundle id: `com.tcs.zenithdb` · Default builds include Linux, Windows and Android. macOS is opt-in.
 
 ## Features
 
-- Connections to PostgreSQL, SQLite, MySQL, MongoDB and Redis
+- Connections to SQLite, PostgreSQL, MySQL and MongoDB, with additional drivers depending on the build
 - Local JSON database browsing with a folder picker, all through nosql_orm
 - Query workbench with saved queries and query history
 - Explorer, schema, indexes and observability pages
-- Login with role-based access control (RBAC) gates
+- Guest entry and optional Forge sign-in. Database credentials are separate.
 - Settings page
 
 ## Install
