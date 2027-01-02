@@ -52,7 +52,7 @@ jobs:
         (inputs.tag || github.ref_name) == 'v0.1.3' && '4da9b340753a832bb4cd8901d2f8b9314eafcf6f' ||
         (inputs.tag || github.ref_name) == 'v0.1.4' && '507665f10f55186b72f9b690655039250f629c2b' ||
         (inputs.tag || github.ref_name) != 'v0.1.0' &&
-        (inputs.tag || github.ref_name) != 'v0.1.1' && '795001cdedf939eaa8e774f68cb795c28a9a2c07' ||
+        (inputs.tag || github.ref_name) != 'v0.1.1' && 'a5e7e445e05de0ac4d7c7736d44b166b9a30ec47' ||
         '' }}
       nosql_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.1.2' && 'de3b9201bd5714b5680899395213d2073f104f66' ||
